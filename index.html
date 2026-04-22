@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa Família 💙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #ffd6e7, #fff);
+  text-align: center;
+  color: #333;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1 {
+  color: #ff4d88;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+.heart {
+  font-size: 30px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.2);}
+  100% {transform: scale(1);}
+}
+
+.fade {
+  animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container fade">
+  <h1>💑 Esmael & Letícia</h1>
+  <p class="heart">❤️</p>
+
+  <div class="card">
+    <h2>Nosso começo</h2>
+    <p>20/03/2026 💖</p>
+    <p id="tempo"></p>
+  </div>
+
+  <div class="card">
+    <h2>👶 Nosso Filho Virtual</h2>
+    <p id="nomeFilho"></p>
+    <p id="idadeFilho"></p>
+  </div>
+
+  <div class="card">
+    <h2>📖 Nossa História</h2>
+    <p>Desde aquele dia especial, começamos a escrever nossa história juntos.  
+    Cada momento com você é único e cheio de amor 💕</p>
+  </div>
+
+  <div class="card">
+    <h2>💌 Mensagem</h2>
+    <p>Letícia, você é tudo pra mim.  
+    Quero viver muitos momentos ao seu lado e construir nossa história juntos 💙</p>
+    <button onclick="mostrarAmor()">Clique aqui ❤️</button>
+    <p id="msgExtra"></p>
+  </div>
+
+  <audio id="musica" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+</div>
+
+<script>
+const inicio = new Date("2026-03-20");
+
+// Escolhe aleatório Brian ou Helena
+const nomes = ["Brian", "Helena"];
+const escolhido = nomes[Math.floor(Math.random() * nomes.length)];
+document.getElementById("nomeFilho").innerText = "Nosso bebê se chama " + escolhido + " 👶";
+
+function atualizarTempo() {
+  const agora = new Date();
+  const diff = agora - inicio;
+
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+  document.getElementById("tempo").innerText =
+    "Estamos juntos há " + dias + " dias 💖";
+
+  document.getElementById("idadeFilho").innerText =
+    escolhido + " tem " + dias + " dias de vida 🍼";
+}
+
+function mostrarAmor() {
+  const mensagens = [
+    "Eu te amo muito ❤️",
+    "Você é minha felicidade 💕",
+    "Quero você pra sempre 💙",
+    "Nosso amor é único 💖"
+  ];
+
+  const msg = mensagens[Math.floor(Math.random() * mensagens.length)];
+  document.getElementById("msgExtra").innerText = msg;
+}
+
+setInterval(atualizarTempo, 1000);
+</script>
+
+</body>
+</html>
